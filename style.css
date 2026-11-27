@@ -1,0 +1,100 @@
+@font-face { font-family: "Climate Crisis KR 1979"; src: url("fonts/cckr/ClimateCrisisKR-1979.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Climate Crisis KR 1990"; src: url("fonts/cckr/ClimateCrisisKR-1990.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Climate Crisis KR 2000"; src: url("fonts/cckr/ClimateCrisisKR-2000.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Climate Crisis KR 2010"; src: url("fonts/cckr/ClimateCrisisKR-2010.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Climate Crisis KR 2019"; src: url("fonts/cckr/ClimateCrisisKR-2019.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Climate Crisis KR 2030"; src: url("fonts/cckr/ClimateCrisisKR-2030.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Climate Crisis KR 2040"; src: url("fonts/cckr/ClimateCrisisKR-2040.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Climate Crisis KR 2050"; src: url("fonts/cckr/ClimateCrisisKR-2050.woff2") format("woff2"); font-display: block; }
+
+:root {
+  color-scheme: dark;
+  --bg: #08090a;
+  --ice: #eaf4f8;
+  --ice-2: #b9d3de;
+  --melt: #8fd8f7;
+  --muted: #7d8a90;
+  --line: rgba(234, 244, 248, .14);
+  --heat: #ff5a3c;
+  --gutter: clamp(16px, 3vw, 48px);
+  --ui: "Pretendard Variable", Pretendard, -apple-system, sans-serif;
+  --lab: "Archivo", "Pretendard Variable", sans-serif;
+  --type: "Climate Crisis KR 1979", "Pretendard Variable", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ice); font-family: var(--ui); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--melt); outline-offset: 3px; }
+
+/* ---------- 01 STAGE ---------- */
+.stage { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--stage-bg, var(--bg)); transition: background .6s; }
+#grid { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: crosshair; }
+
+.brand { position: absolute; top: 20px; left: var(--gutter); z-index: 5; font-size: 26px; }
+.brand-word { font-family: var(--type); line-height: 1; transition: color .35s, text-shadow .35s; -webkit-text-stroke: 1px transparent; }
+.brand-word.bone { color: transparent; -webkit-text-stroke: 1px #00aeef; text-shadow: 0 0 10px rgba(0,174,239,.4); }
+
+.readout { position: absolute; left: var(--gutter); bottom: 28px; z-index: 5; pointer-events: none; max-width: min(560px, 60vw); }
+.ro-year { display: flex; align-items: baseline; gap: 14px; font-family: var(--lab); font-variation-settings: "wdth" 75, "wght" 800; font-size: clamp(64px, 9vw, 148px); line-height: .85; font-variant-numeric: tabular-nums; text-shadow: 0 2px 24px rgba(0,0,0,.6); }
+.tag { font-style: normal; font-family: var(--lab); font-size: 13px; font-weight: 700; letter-spacing: .1em; padding: 4px 12px; border-radius: 999px; border: 1.5px solid var(--melt); color: var(--melt); background: rgba(8,9,10,.6); }
+.tag.proj { border-color: var(--heat); color: var(--heat); }
+.ro-line { margin-top: 12px; font-size: clamp(14px, 1.1vw, 17px); line-height: 1.6; color: var(--ice-2); text-shadow: 0 1px 12px rgba(0,0,0,.8); word-break: keep-all; }
+.ro-line b { color: var(--ice); }
+.hint { margin-top: 8px; font-size: 13px; color: var(--muted); }
+
+.scroll { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 5; font-size: 13px; color: var(--muted); padding: 6px 12px; border-radius: 999px; background: rgba(8,9,10,.5); }
+
+/* 조절판 (Type Grid 툴바) */
+.panel { position: absolute; top: 16px; right: var(--gutter); z-index: 6; width: 268px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(12,14,15,.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.p-head { display: flex; justify-content: space-between; align-items: center; font-family: var(--lab); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ice-2); }
+.p-min { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); background: transparent; cursor: pointer; line-height: 1; }
+.panel.collapsed .p-body { display: none; }
+.p-body { display: grid; gap: 14px; margin-top: 14px; }
+.ctl { display: grid; gap: 7px; }
+.ctl > span { display: flex; justify-content: space-between; font-family: var(--lab); font-size: 11px; font-weight: 700; letter-spacing: .1em; color: var(--muted); }
+.ctl output { color: var(--ice); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.ctl input[type="text"] { width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); background: rgba(0,0,0,.4); font-family: var(--type); font-size: 17px; }
+.ctl input[type="text"]:focus { outline: none; border-color: var(--melt); }
+.year-row { display: flex; gap: 10px; align-items: center; }
+.play { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--ice); background: transparent; cursor: pointer; font-size: 12px; }
+.play:hover, .play.on { background: var(--ice); color: var(--bg); }
+input[type="range"] { width: 100%; -webkit-appearance: none; appearance: none; height: 4px; border-radius: 2px; background: var(--track, var(--line)); cursor: pointer; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--ice); border: 2px solid var(--bg); }
+input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--ice); border: 2px solid var(--bg); }
+.ticks { position: relative; display: flex; justify-content: space-between; font-family: var(--lab); font-size: 10px; color: var(--muted); padding-left: 44px; }
+.ticks .now { position: absolute; transform: translateX(-50%); color: var(--ice-2); }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+.seg button { flex: 1; border: 0; background: transparent; border-radius: 999px; padding: 6px 0; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; }
+.seg button[aria-checked="true"] { background: var(--ice); color: var(--bg); }
+.save { border: 0; border-radius: 999px; padding: 10px; background: var(--ice); color: var(--bg); font-weight: 800; font-size: 13px; cursor: pointer; }
+.save:hover { background: var(--melt); }
+.inks { display: grid; grid-template-columns: repeat(10, minmax(0, 24px)); justify-content: start; gap: 6px; }
+.inks > * { width: 100%; aspect-ratio: 1; height: auto; border-radius: 50%; border: 1px solid var(--line); background: var(--c); cursor: pointer; padding: 0; flex: none; position: relative; }
+.inks > [aria-checked="true"] { box-shadow: 0 0 0 1.5px rgba(12,14,15,.9), 0 0 0 3px var(--ice); }
+.ink-auto { background: linear-gradient(135deg, #eaf4f8 0 50%, #08090a 50% 100%) !important; }
+.ink-pick { background: conic-gradient(#ff5a5a, #ffd84d, #6cff8a, #4fd2ff, #6a5bff, #ff5ad2, #ff5a5a); overflow: hidden; }
+.ink-pick input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; border: 0; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ctl select { width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: rgba(0,0,0,.4); color: var(--ice); font-size: 13px; cursor: pointer; }
+.ctl select:focus { outline: none; border-color: var(--melt); }
+.saves { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.save:disabled { opacity: .6; cursor: wait; }
+
+/* 흰 배경 모드 */
+.stage.light { --stage-bg: #f2f6f8; }
+body:has(.stage.light) { background: #f2f6f8; }
+.stage.light .readout, .stage.light .brand { color: #08090a; }
+.stage.light .ro-year, .stage.light .ro-line { text-shadow: none; }
+.stage.light .ro-line { color: #33393c; }
+.stage.light .ro-line b { color: #08090a; }
+
+/* ---------- 휴대폰 ---------- */
+@media (max-width: 760px) {
+  .panel { top: auto; bottom: 12px; left: 12px; right: 12px; width: auto; }
+  .panel.collapsed { left: auto; width: 150px; }
+  .readout { bottom: auto; top: 64px; max-width: none; right: var(--gutter); }
+  .ro-year { font-size: 56px; }
+  .hint, .scroll { display: none; }
+}

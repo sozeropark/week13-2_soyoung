@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>녹는 한글 — Climate Crisis Type Grid</title>
+<meta name="description" content="북극 해빙과 기온 데이터로 움직이는 한글 타입 그리드. 얼음이 줄면 글자가 사라지고, 기온이 오르면 물결이 거세집니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 01 · 타입 그리드 (한 화면) -->
+<main class="stage light" id="stage">
+  <canvas id="grid" aria-label="녹는 한글 타입 그리드. 글자 수는 북극 해빙 면적, 물결 높이는 지구 기온, 글꼴은 연도를 나타낸다."></canvas>
+
+  <a class="brand" href="#top" id="top" aria-label="녹는 한글"><span class="brand-word" id="brandWord">녹는 한글</span></a>
+
+  <aside class="panel" id="panel" aria-label="그리드 조절">
+    <div class="p-head">
+      <span>Type Grid</span>
+      <button type="button" class="p-min" id="pMin" aria-expanded="true" aria-controls="pBody" aria-label="조절판 접기">−</button>
+    </div>
+    <div class="p-body" id="pBody">
+      <label class="ctl">
+        <span>문장</span>
+        <input type="text" id="pText" maxlength="24" value="녹기전에지금" spellcheck="false" autocomplete="off">
+      </label>
+      <div class="ctl">
+        <span>YEAR <output id="pYearOut">1979</output></span>
+        <div class="year-row">
+          <button type="button" class="play" id="pPlay" aria-label="재생">▶</button>
+          <input type="range" id="pYear" min="1979" max="2050" step="1" value="1979" aria-label="연도">
+        </div>
+        <div class="ticks"><span>1979</span><span class="now" id="pNow">2026</span><span>2050</span></div>
+      </div>
+      <label class="ctl"><span>글자 크기 <output id="pSizeOut">64</output></span><input type="range" id="pSize" min="28" max="120" value="64"></label>
+      <label class="ctl"><span>물결 배율 <output id="pWaveOut">1.0</output></span><input type="range" id="pWave" min="0" max="2.5" step="0.1" value="1"></label>
+      <div class="ctl">
+        <span>모션</span>
+        <div class="seg" role="radiogroup" aria-label="모션">
+          <button type="button" role="radio" aria-checked="true" data-motion="wave">Wave</button>
+          <button type="button" role="radio" aria-checked="false" data-motion="tumble">Tumble</button>
+          <button type="button" role="radio" aria-checked="false" data-motion="zoom">Zoom</button>
+          <button type="button" role="radio" aria-checked="false" data-motion="punch">Punch</button>
+        </div>
+      </div>
+      <div class="row2">
+        <label class="ctl"><span>이징</span>
+          <select id="pEase">
+            <option value="sine">Sine</option><option value="cubic">Cubic</option><option value="expo">Expo</option>
+            <option value="back" selected>Back</option><option value="bounce">Bounce</option><option value="elastic">Elastic</option>
+          </select>
+        </label>
+        <label class="ctl"><span>입체</span>
+          <select id="pExt">
+            <option value="off" selected>끔</option><option value="solid">단색</option><option value="assorted">여러색</option>
+          </select>
+        </label>
+      </div>
+      <div class="ctl">
+        <span>글자 색</span>
+        <div class="inks" role="radiogroup" aria-label="글자 색">
+          <button type="button" role="radio" aria-checked="true" data-ink="auto" class="ink-auto" title="기본" aria-label="기본"></button>
+          <button type="button" role="radio" aria-checked="false" data-ink="#8fd8f7" style="--c:#8fd8f7" title="하늘" aria-label="하늘"></button>
+          <button type="button" role="radio" aria-checked="false" data-ink="#3d7bff" style="--c:#3d7bff" title="파랑" aria-label="파랑"></button>
+          <button type="button" role="radio" aria-checked="false" data-ink="#1b2a6b" style="--c:#1b2a6b" title="남색" aria-label="남색"></button>
+          <button type="button" role="radio" aria-checked="false" data-ink="#00e5ff" style="--c:#00e5ff" title="형광 시안" aria-label="형광 시안"></button>
+          <button type="button" role="radio" aria-checked="false" data-ink="#00ffc8" style="--c:#00ffc8" title="형광 민트" aria-label="형광 민트"></button>
+          <button type="button" role="radio" aria-checked="false" data-ink="#39ff14" style="--c:#39ff14" title="형광 그린" aria-label="형광 그린"></button>
+          <button type="button" role="radio" aria-checked="false" data-ink="#b6ff00" style="--c:#b6ff00" title="형광 라임" aria-label="형광 라임"></button>
+          <button type="button" role="radio" aria-checked="false" data-ink="#f2ff00" style="--c:#f2ff00" title="형광 옐로" aria-label="형광 옐로"></button>
+          <button type="button" role="radio" aria-checked="false" data-ink="#ffd84d" style="--c:#ffd84d" title="노랑" aria-label="노랑"></button>
+          <button type="button" role="radio" aria-checked="false" data-ink="#ffb000" style="--c:#ffb000" title="앰버" aria-label="앰버"></button>
+          <button type="button" role="radio" aria-checked="false" data-ink="#ff6a00" style="--c:#ff6a00" title="형광 오렌지" aria-label="형광 오렌지"></button>
+          <button type="button" role="radio" aria-checked="false" data-ink="#ff3b30" style="--c:#ff3b30" title="형광 레드" aria-label="형광 레드"></button>
+          <button type="button" role="radio" aria-checked="false" data-ink="#ff2b7a" style="--c:#ff2b7a" title="형광 로즈" aria-label="형광 로즈"></button>
+          <button type="button" role="radio" aria-checked="false" data-ink="#ff2bd6" style="--c:#ff2bd6" title="형광 핑크" aria-label="형광 핑크"></button>
+          <button type="button" role="radio" aria-checked="false" data-ink="#d14dff" style="--c:#d14dff" title="형광 퍼플" aria-label="형광 퍼플"></button>
+          <button type="button" role="radio" aria-checked="false" data-ink="#8a2bff" style="--c:#8a2bff" title="형광 바이올렛" aria-label="형광 바이올렛"></button>
+          <button type="button" role="radio" aria-checked="false" data-ink="#ffffff" style="--c:#ffffff" title="흰색" aria-label="흰색"></button>
+          <button type="button" role="radio" aria-checked="false" data-ink="#8a949a" style="--c:#8a949a" title="회색" aria-label="회색"></button>
+          <label class="ink-pick" role="radio" aria-checked="false" title="직접 고르기"><input type="color" id="pInkPick" value="#ff8a3d" aria-label="직접 고르기"></label>
+        </div>
+      </div>
+      <div class="ctl">
+        <span>배경</span>
+        <div class="seg" role="radiogroup" aria-label="배경">
+          <button type="button" role="radio" aria-checked="false" data-bg="dark">검정</button>
+          <button type="button" role="radio" aria-checked="true" data-bg="light">흰색</button>
+        </div>
+      </div>
+      <div class="saves">
+        <button type="button" class="save" id="pSave">PNG 저장</button>
+        <button type="button" class="save" id="pSvg">SVG 저장</button>
+      </div>
+    </div>
+  </aside>
+
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
